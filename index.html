@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ஆரோக்கியம் & பகுதி நேர வருமான வாய்ப்பு - Mi Lifestyle</title>
+    <style>
+        body {
+            font-family: 'Noto Sans Tamil', Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #222;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #1b5e20;
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        p.subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .catalog-btn {
+            display: block;
+            text-align: center;
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            border: 1.5px solid #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        .success-box {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+        }
+        .book-btn {
+            display: inline-block;
+            background-color: #0d47a1;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ஆரோக்கிய வாழ்வு & பகுதி நேர வருமான வாய்ப்பு</h2>
+    <p class="subtitle">Elements Wellness & On & On தயாரிப்புகள் மற்றும் குழு இணைப்பு விவரங்கள்</p>
+
+    <a href="https://share.google/NED2u3p8d3LeXwgxD" target="_blank" class="catalog-btn">
+        📋 அதிகாரப்பூர்வ தயாரிப்பு விலைப் பட்டியலைப் பார்க்க
+    </a>
+
+    <form id="leadForm">
+        <label for="name">உங்கள் பெயர் *</label>
+        <input type="text" id="name" required placeholder="எ.கா: கதிரவன்">
+
+        <label for="whatsapp">புலன எண் (WhatsApp Number) *</label>
+        <input type="tel" id="whatsapp" required placeholder="எ.கா: 9876543210">
+
+        <label for="city">ஊர் / மாவட்டம் *</label>
+        <input type="text" id="city" required placeholder="எ.கா: கோயம்புத்தூர்">
+
+        <label for="interest">எதில் ஆர்வம் உள்ளது? *</label>
+        <select id="interest" required>
+            <option value="பகுதி நேரத் தொழில் & குழு இணைப்பு">பகுதி நேரத் தொழில் வாய்ப்பு & குழுவில் இணைய</option>
+            <option value="தயாரிப்புகள் வாங்குவதற்கு">தயாரிப்புகள் வாங்குவதற்கு மட்டும்</option>
+            <option value="இரண்டும்">தயாரிப்புகள் & தொழில் வாய்ப்பு இரண்டும்</option>
+        </select>
+
+        <label for="occupation">தற்போதைய பணி / படிப்பு</label>
+        <input type="text" id="occupation" placeholder="எ.கா: ஆசிரியர், மாணவர், இல்லத்தரசி, தனியார் பணி">
+
+        <button type="submit" id="submitBtn">விவரங்களைப் பதிவு செய்து நேரம் பெறுக</button>
+    </form>
+
+    <div class="success-box" id="successBox">
+        <h3>✅ உங்கள் விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டன!</h3>
+        <p>தொழில் வாய்ப்பு குறித்து நேரடியாகப் பேச கீழே உள்ள பொத்தானை அழுத்தி Google Calendar வழியாக நேரத்தை உறுதி செய்யவும்:</p>
+        <a id="calendarLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mi+Lifestyle+%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF+%E0%AE%A8%E0%AF%87%E0%AE%B0%E0%AE%A4%E0%AF%8D+%E0%AE%A4%E0%AF%8A%E0%AE%B4%E0%AE%BF%E0%AE%B2%E0%AF%8D+%E0%AE%86%E0%AE%B2%E0%AF%8B%E0%AE%9A%E0%AE%A9%E0%AF%88&details=Elements+Wellness+%26+On+%26+On+%E0%AE%A4%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%B3%E0%AF%8D+%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D+%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF+%E0%AE%A8%E0%AF%87%E0%AE%B0+%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%A9+%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%8D%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81+%E0%AE%95%E0%AF%81%E0%AE%B1%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81+%E0%AE%95%E0%AE%B2%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%B0%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%9F%E0%AE%B2%E0%AF%8D.&add=Sathiyarajkkt@gmail.com" target="_blank" class="book-btn">
+            📅 Google Calendar-இல் சந்திப்பு நேரம் குறிக்க
+        </a>
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+    const form = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successBox = document.getElementById('successBox');
+    const calendarLink = document.getElementById('calendarLink');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'பதிவு செய்யப்படுகிறது...';
+
+        const userName = document.getElementById('name').value;
+        const userWhatsapp = document.getElementById('whatsapp').value;
+        const userCity = document.getElementById('city').value;
+        const userInterest = document.getElementById('interest').value;
+        const userOccupation = document.getElementById('occupation').value;
+
+        const formData = {
+            name: userName,
+            whatsapp: userWhatsapp,
+            city: userCity,
+            interest: userInterest,
+            occupation: userOccupation
+        };
+
+        // பயனரின் பெயர் மற்றும் புலன எண்ணை Calendar நிகழ்வு விவரத்தில் தானாக இணைத்தல்
+        const eventTitle = encodeURIComponent(`Mi Lifestyle ஆலோசனை - ${userName}`);
+        const eventDetails = encodeURIComponent(`பெயர்: ${userName}\nபுலன எண்: ${userWhatsapp}\nஊர்: ${userCity}\nஆர்வம்: ${userInterest}`);
+        calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&add=Sathiyarajkkt@gmail.com`;
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: JSON.stringify(formData)
+        })
+        .then(response => {
+            form.style.display = 'none';
+            successBox.style.display = 'block';
+        })
+        .catch(error => {
+            // Apps Script URL இன்னும் இணைக்கப்படாவிட்டாலும் பயனர் Calendar-க்குச் செல்ல வழிவகை செய்தல்
+            form.style.display = 'none';
+            successBox.style.display = 'block';
+        });
+    });
+</script>
+
+</body>
+</html>
