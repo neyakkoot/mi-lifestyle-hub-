@@ -83,22 +83,30 @@
             display: none;
             text-align: center;
             margin-top: 20px;
-            padding: 15px;
+            padding: 18px;
             background-color: #e8f5e9;
             border-radius: 8px;
         }
-        .book-btn {
-            display: inline-block;
-            background-color: #0d47a1;
+        .action-btn {
+            display: block;
             color: #fff;
-            padding: 12px 20px;
+            padding: 12px 16px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
             margin-top: 12px;
         }
+        .book-btn {
+            background-color: #0d47a1;
+        }
         .book-btn:hover {
             background-color: #08306b;
+        }
+        .wa-btn {
+            background-color: #128C7E;
+        }
+        .wa-btn:hover {
+            background-color: #075E54;
         }
     </style>
 </head>
@@ -112,80 +120,79 @@
         📋 அதிகாரப்பூர்வ தயாரிப்பு விலைப் பட்டியலைப் பார்க்க
     </a>
 
-    <form id="leadForm">
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+    <form id="leadForm" action="https://script.google.com/macros/s/AKfycbz9TI50Grh9lDmFyC2DtgFmhExz-crwEBqZS2cxBe7tyosaz47slv789CBi7DdpsLyOkg/exec" method="GET" target="hidden_iframe">
         <label for="name">உங்கள் பெயர் *</label>
-        <input type="text" id="name" required placeholder="எ.கா: கதிரவன்">
+        <input type="text" id="name" name="name" required placeholder="எ.கா: கதிரவன்">
 
         <label for="whatsapp">புலன எண் (WhatsApp Number) *</label>
-        <input type="tel" id="whatsapp" required placeholder="எ.கா: 9876543210">
+        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="எ.கா: 9876543210">
+
+        <label for="email">மின்னஞ்சல் முகவரி (Email) *</label>
+        <input type="email" id="email" name="email" required placeholder="எ.கா: example@gmail.com">
 
         <label for="city">ஊர் / மாவட்டம் *</label>
-        <input type="text" id="city" required placeholder="எ.கா: கோயம்புத்தூர்">
+        <input type="text" id="city" name="city" required placeholder="எ.கா: கோயம்புத்தூர்">
 
         <label for="interest">எதில் ஆர்வம் உள்ளது? *</label>
-        <select id="interest" required>
+        <select id="interest" name="interest" required>
             <option value="பகுதி நேரத் தொழில் & குழு இணைப்பு">பகுதி நேரத் தொழில் வாய்ப்பு & குழுவில் இணைய</option>
             <option value="தயாரிப்புகள் வாங்குவதற்கு">தயாரிப்புகள் வாங்குவதற்கு மட்டும்</option>
             <option value="இரண்டும்">தயாரிப்புகள் & தொழில் வாய்ப்பு இரண்டும்</option>
         </select>
 
         <label for="occupation">தற்போதைய பணி / படிப்பு</label>
-        <input type="text" id="occupation" placeholder="எ.கா: ஆசிரியர், மாணவர், இல்லத்தரசி, தனியார் பணி">
+        <input type="text" id="occupation" name="occupation" placeholder="எ.கா: ஆசிரியர், மாணவர், இல்லத்தரசி, தனியார் பணி">
 
         <button type="submit" id="submitBtn">விவரங்களைப் பதிவு செய்து நேரம் பெறுக</button>
     </form>
 
     <div class="success-box" id="successBox">
         <h3>✅ உங்கள் விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டன!</h3>
-        <p>தொழில் வாய்ப்பு குறித்து நேரடியாகப் பேச கீழே உள்ள பொத்தானை அழுத்தி Google Calendar வழியாக நேரத்தை உறுதி செய்யவும்:</p>
-        <a id="calendarLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mi+Lifestyle+%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF+%E0%AE%A8%E0%AF%87%E0%AE%B0%E0%AE%A4%E0%AF%8D+%E0%AE%A4%E0%AF%8A%E0%AE%B4%E0%AE%BF%E0%AE%B2%E0%AF%8D+%E0%AE%86%E0%AE%B2%E0%AF%8B%E0%AE%9A%E0%AE%A9%E0%AF%88&details=Elements+Wellness+%26+On+%26+On+%E0%AE%A4%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%B3%E0%AF%8D+%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D+%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF+%E0%AE%A8%E0%AF%87%E0%AE%B0+%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%A9+%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%8D%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81+%E0%AE%95%E0%AF%81%E0%AE%B1%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81+%E0%AE%95%E0%AE%B2%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%B0%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%9F%E0%AE%B2%E0%AF%8D.&add=Sathiyarajkkt@gmail.com" target="_blank" rel="noopener noreferrer" class="book-btn">
+        <p>உங்கள் மின்னஞ்சலுக்கு முழு விவரங்களும் அனுப்பப்பட்டுள்ளன. அடுத்தகட்டமாகக் கீழே உள்ள வழிகளில் நேரத்தை உறுதி செய்யவும்:</p>
+        
+        <a id="calendarLink" href="#" target="_blank" rel="noopener noreferrer" class="action-btn book-btn">
             📅 Google Calendar-இல் சந்திப்பு நேரம் குறிக்க
+        </a>
+
+        <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="action-btn wa-btn">
+            💬 புலனத்தில் (WhatsApp) நேரடியாகத் தகவல் அனுப்ப
         </a>
     </div>
 </div>
 
 <script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbz9TI50Grh9lDmFyC2DtgFmhExz-crwEBqZS2cxBe7tyosaz47slv789CBi7DdpsLyOkg/exec';
     const form = document.getElementById('leadForm');
     const submitBtn = document.getElementById('submitBtn');
     const successBox = document.getElementById('successBox');
     const calendarLink = document.getElementById('calendarLink');
+    const whatsappLink = document.getElementById('whatsappLink');
 
-    form.addEventListener('submit', e => {
-        e.preventDefault();
+    form.addEventListener('submit', () => {
         submitBtn.disabled = true;
         submitBtn.innerText = 'பதிவு செய்யப்படுகிறது...';
 
         const userName = document.getElementById('name').value;
         const userWhatsapp = document.getElementById('whatsapp').value;
+        const userEmail = document.getElementById('email').value;
         const userCity = document.getElementById('city').value;
         const userInterest = document.getElementById('interest').value;
         const userOccupation = document.getElementById('occupation').value;
 
+        // 1. Google Calendar இணைப்பு உருவாக்கம்
         const eventTitle = encodeURIComponent(`Mi Lifestyle ஆலோசனை - ${userName}`);
-        const eventDetails = encodeURIComponent(`பெயர்: ${userName}\nபுலன எண்: ${userWhatsapp}\nஊர்: ${userCity}\nஆர்வம்: ${userInterest}\nபணி: ${userOccupation}`);
-        calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&add=Sathiyarajkkt@gmail.com`;
+        const eventDetails = encodeURIComponent(`பெயர்: ${userName}\nபுலன எண்: ${userWhatsapp}\nமின்னஞ்சல்: ${userEmail}\nஊர்: ${userCity}\nஆர்வம்: ${userInterest}\nபணி: ${userOccupation}`);
+        calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&add=Sathiyarajkkt@gmail.com,${encodeURIComponent(userEmail)}`;
 
-        const params = new URLSearchParams({
-            name: userName,
-            whatsapp: userWhatsapp,
-            city: userCity,
-            interest: userInterest,
-            occupation: userOccupation
-        });
+        // 2. புலன (WhatsApp) இணைப்பு உருவாக்கம் (உங்கள் எண்: 919600370671)
+        const waMessage = encodeURIComponent(`வணக்கம் ஐயா, நான் *${userName}* (${userCity}).\n*${userInterest}* குறித்துப் பதிவு செய்துள்ளேன்.\nமின்னஞ்சல்: ${userEmail}\nபணி: ${userOccupation}\nகலந்துரையாட நேரம் ஒதுக்க வேண்டுகிறேன்.`);
+        whatsappLink.href = `https://wa.me/919600370671?text=${waMessage}`;
 
-        fetch(`${scriptURL}?${params.toString()}`, {
-            method: 'GET',
-            mode: 'no-cors'
-        })
-        .then(() => {
+        setTimeout(() => {
             form.style.display = 'none';
             successBox.style.display = 'block';
-        })
-        .catch(() => {
-            form.style.display = 'none';
-            successBox.style.display = 'block';
-        });
+        }, 1200);
     });
 </script>
 
