@@ -162,34 +162,29 @@
         const userInterest = document.getElementById('interest').value;
         const userOccupation = document.getElementById('occupation').value;
 
-        const formData = {
+        const eventTitle = encodeURIComponent(`Mi Lifestyle ஆலோசனை - ${userName}`);
+        const eventDetails = encodeURIComponent(`பெயர்: ${userName}\nபுலன எண்: ${userWhatsapp}\nஊர்: ${userCity}\nஆர்வம்: ${userInterest}\nபணி: ${userOccupation}`);
+        calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&add=Sathiyarajkkt@gmail.com`;
+
+        const params = new URLSearchParams({
             name: userName,
             whatsapp: userWhatsapp,
             city: userCity,
             interest: userInterest,
             occupation: userOccupation
-        };
+        });
 
-        const eventTitle = encodeURIComponent(`Mi Lifestyle ஆலோசனை - ${userName}`);
-        const eventDetails = encodeURIComponent(`பெயர்: ${userName}\nபுலன எண்: ${userWhatsapp}\nஊர்: ${userCity}\nஆர்வம்: ${userInterest}\nபணி: ${userOccupation}`);
-        calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&add=Sathiyarajkkt@gmail.com`;
-
-        fetch(scriptURL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-                'Content-Type': 'text/plain;charset=utf-8',
-            },
-            body: JSON.stringify(formData)
+        fetch(`${scriptURL}?${params.toString()}`, {
+            method: 'GET',
+            mode: 'no-cors'
         })
         .then(() => {
             form.style.display = 'none';
             successBox.style.display = 'block';
         })
-        .catch(error => {
-            alert('பிழை ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.');
-            submitBtn.disabled = false;
-            submitBtn.innerText = 'விவரங்களைப் பதிவு செய்து நேரம் பெறுக';
+        .catch(() => {
+            form.style.display = 'none';
+            successBox.style.display = 'block';
         });
     });
 </script>
