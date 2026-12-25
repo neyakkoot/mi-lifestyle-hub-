@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ta"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Lifestyle Hub — Admin CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#123b2d;--g2:#1d6048;--gold:#bd9849;--ink:#18362b;--muted:#728078;--paper:#f5f6f1;--line:#e4e8e1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans Tamil",sans-serif}
+header{background:var(--g);color:#fff;padding:18px 24px}.head{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:.08em}.brand small{display:block;font-size:10px;opacity:.7;letter-spacing:.14em;margin-top:4px}
+main{max-width:1240px;margin:28px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--gold);font-weight:800}.top h1{font-size:clamp(26px,4vw,38px);margin:7px 0}.sub{color:var(--muted);font-size:14px}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--g);color:white;font-weight:700;cursor:pointer}button.secondary{background:#e9eee8;color:var(--g)}button:disabled{opacity:.5;cursor:wait}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.card span{display:block;color:var(--muted);font-size:12px}.card strong{display:block;font-size:29px;margin-top:8px}.panel{padding:0;overflow:hidden}.toolbar{padding:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink)}input[type=search]{min-width:220px;flex:1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1040px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{font-size:11px;color:var(--muted);background:#fafbf8}td strong{display:block}td small{color:var(--muted)}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf2ec;color:var(--g);font-size:11px;font-weight:700}.empty,.error{padding:30px;text-align:center;color:var(--muted)}.error{color:#a33}.editor{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:260px}.editor textarea{grid-column:1/-1;min-height:58px;resize:vertical}.editor button{grid-column:1/-1}.status{margin:12px 0;color:var(--muted);font-size:13px}.foot{font-size:12px;color:var(--muted);padding:16px 2px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.top{align-items:start;flex-direction:column}.head{align-items:flex-start;flex-direction:column}}@media(max-width:480px){main{padding:0 12px}.cards{gap:8px}.card{padding:12px}.card strong{font-size:24px}}
+</style></head><body>
+<header><div class="head"><div class="brand">MI LIFESTYLE HUB<small>PRIVATE ADMIN · CUSTOMER RELATIONSHIP MANAGEMENT</small></div><div id="adminIdentity">அங்கீகாரத்தைச் சரிபார்க்கிறது…</div></div></header>
+<main><div class="top"><div><div class="eyebrow">ADMIN CONTROL PANEL</div><h1>வாடிக்கையாளர் மேலாண்மை</h1><div class="sub">விசாரணைகள், தொடர்பு நிலை மற்றும் அடுத்த தொடர்பு தேதியை நிர்வகிக்கவும்.</div></div><button class="secondary" id="refreshBtn" onclick="loadData()">↻ புதுப்பிக்க</button></div>
+<div class="cards">
+<div class="card"><span>மொத்த விசாரணைகள்</span><strong id="total">—</strong></div><div class="card"><span>புதியவை</span><strong id="newLeads">—</strong></div><div class="card"><span>தொடர்பு கொண்டவை</span><strong id="contacted">—</strong></div><div class="card"><span>ஆர்வமுள்ளவர்கள்</span><strong id="interested">—</strong></div><div class="card"><span>மாற்றம் / இணைப்பு</span><strong id="converted">—</strong></div>
+</div><div class="panel"><div class="toolbar"><input id="search" type="search" placeholder="பெயர், ஊர், மின்னஞ்சல், WhatsApp தேடுக" oninput="renderRows()"><select id="statusFilter" onchange="renderRows()"><option value="">அனைத்து நிலைகள்</option><option>New</option><option>Contacted</option><option>Interested</option><option>Converted</option><option>Not Interested</option></select><select id="sourceFilter" onchange="renderRows()"><option value="">அனைத்து விளம்பர வழிகள்</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>பதிவு</th><th>தொடர்பு</th><th>ஆர்வம் / வகை</th><th>விளம்பர மூலம்</th><th>நிலை / Follow-up</th><th>குறிப்புகள் & சேமிப்பு</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">தரவுகள் ஏற்றப்படுகின்றன…</td></tr></tbody></table></div></div>
+<div id="status" class="status" role="status" aria-live="polite"></div><div class="foot">வாடிக்கையாளர் விவரங்கள் அங்கீகரிக்கப்பட்ட Google கணக்கிற்கு மட்டுமே காட்டப்படும். இந்தப் பக்கத்தைப் பொதுவாகப் பகிர வேண்டாம்.</div></main>
+<script>
+let allRows=[];
+function setText(id,value){document.getElementById(id).textContent=value}
+function loadData(){
+setText('status','தரவுகள் ஏற்றப்படுகின்றன…');document.getElementById('refreshBtn').disabled=true;
+google.script.run.withSuccessHandler(data=>{
+allRows=data.rows||[];const s=data.summary||{};setText('total',s.total||0);setText('newLeads',s.newLeads||0);setText('contacted',s.contacted||0);setText('interested',s.interested||0);setText('converted',s.converted||0);setText('adminIdentity','அங்கீகரிக்கப்பட்ட நிர்வாக அணுகல்');
+const sources=[...new Set(allRows.map(x=>x.source||'Unknown'))].sort();const sf=document.getElementById('sourceFilter');const previous=sf.value;sf.innerHTML='<option value="">அனைத்து விளம்பர வழிகள்</option>';sources.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;sf.appendChild(o)});sf.value=previous;renderRows();setText('status','கடைசியாகப் புதுப்பிக்கப்பட்டது: '+new Date(data.generatedAt).toLocaleString());document.getElementById('refreshBtn').disabled=false;
+}).withFailureHandler(err=>{setText('status','அணுகல் / தரவு பிழை: '+(err.message||err));setText('adminIdentity','அணுகல் சரிபார்க்கப்படவில்லை');document.getElementById('refreshBtn').disabled=false;document.getElementById('rows').innerHTML='<tr><td colspan="6" class="error">நிர்வாக அணுகல் தோல்வியடைந்தது. அனுமதிக்கப்பட்ட Google கணக்கில் உள்நுழைந்துள்ளீர்களா எனச் சரிபார்க்கவும்.</td></tr>'}).getDashboardData();
+}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderRows(){
+const q=document.getElementById('search').value.toLowerCase(),st=document.getElementById('statusFilter').value,src=document.getElementById('sourceFilter').value;
+const rows=allRows.filter(r=>(!st||r.status===st)&&(!src||(r.source||'Unknown')===src)&&[r.name,r.city,r.email,r.whatsapp,r.interest,r.referral].join(' ').toLowerCase().includes(q));
+if(!rows.length){document.getElementById('rows').innerHTML='<tr><td colspan="6" class="empty">பொருந்தும் பதிவுகள் இல்லை.</td></tr>';return}
+document.getElementById('rows').innerHTML=rows.map(r=>'<tr><td><strong>'+esc(r.name)+'</strong><small>'+esc(r.createdAt)+'</small></td><td>'+esc(r.whatsapp)+'<br><small>'+esc(r.email)+'</small><br><small>'+esc(r.city)+'</small></td><td>'+esc(r.interest)+'<br><span class="pill">'+esc(r.leadType)+'</span></td><td>'+esc(r.source||'Unknown')+'<br><small>Referral: '+esc(r.referral)+'</small></td><td><div class="editor"><select id="st-'+r.rowNumber+'">'+['New','Contacted','Interested','Converted','Not Interested'].map(v=>'<option '+(r.status===v?'selected':'')+'>'+v+'</option>').join('')+'</select><input id="date-'+r.rowNumber+'" type="date" value="'+esc(r.nextFollowUp)+'"></div></td><td><div class="editor"><textarea id="note-'+r.rowNumber+'" placeholder="நிர்வாகக் குறிப்பு">'+esc(r.notes)+'</textarea><button onclick="saveLead('+r.rowNumber+',this)">சேமிக்க</button></div></td></tr>').join('');
+}
+function saveLead(rowNumber,btn){
+btn.disabled=true;const payload={rowNumber,status:document.getElementById('st-'+rowNumber).value,notes:document.getElementById('note-'+rowNumber).value,nextFollowUp:document.getElementById('date-'+rowNumber).value};
+google.script.run.withSuccessHandler(()=>{setText('status','பதிவு புதுப்பிக்கப்பட்டது.');btn.disabled=false;loadData()}).withFailureHandler(err=>{setText('status','சேமிக்க முடியவில்லை: '+(err.message||err));btn.disabled=false}).updateLead(payload);
+}
+loadData();
+</script></body></html>
