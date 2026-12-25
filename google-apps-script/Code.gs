@@ -78,18 +78,18 @@ function getLeadSheet_() {
 
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    sheet.setFrozenRows(1);
   } else {
-    const existing = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), HEADERS.length))
-      .getDisplayValues()[0];
-    if (existing[0] !== HEADERS[0]) {
-      throw new Error('Unexpected sheet header. Back up existing data and prepare the expected header row before deployment.');
-    }
-    // Add missing columns to the right, without overwriting existing data.
-    if (sheet.getLastColumn() < HEADERS.length) {
+    const firstCell = sheet.getRange(1, 1).getDisplayValue().trim();
+    // The previous script appended data without a header row. Insert a header
+    // above those existing records rather than overwriting the first enquiry.
+    if (firstCell !== HEADERS[0]) {
+      sheet.insertRowBefore(1);
+      sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    } else if (sheet.getLastColumn() < HEADERS.length) {
       sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     }
   }
+  sheet.setFrozenRows(1);
   return sheet;
 }
 
