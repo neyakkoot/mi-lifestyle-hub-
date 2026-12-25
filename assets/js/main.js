@@ -1,0 +1,16 @@
+(() => {
+const $=id=>document.getElementById(id), pageUrl=location.href.split("#")[0], params=new URLSearchParams(location.search);
+$("year").textContent=new Date().getFullYear();
+$("leadSource").value=params.get("utm_source")||"website";$("leadReferral").value=params.get("ref")||"";
+$("facebookShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(pageUrl);
+$("whatsappShare").href="https://wa.me/?text="+encodeURIComponent("Mi Lifestyle Hub — தயாரிப்புகள் மற்றும் வணிக வாய்ப்பு விவரங்களை அறியுங்கள்: "+pageUrl);
+$("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(pageUrl);$("copyStatus").textContent="இணைப்பு நகலெடுக்கப்பட்டது."}catch{$("copyStatus").textContent="இணைப்பை முகவரிப் பட்டையிலிருந்து நகலெடுக்கவும்: "+pageUrl}});
+const nav=$("mainNav"),menu=$("menuToggle");menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
+const interest=$("interest"),leadType=$("leadType");function choose(value){interest.value=value;leadType.value=value.includes("தொழில்")?"business":value.includes("இரண்டும்")?"both":"product";document.querySelectorAll(".form-tab").forEach(b=>b.classList.toggle("active",b.dataset.tabInterest===value))}
+document.querySelectorAll("[data-tab-interest]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.tabInterest)));document.querySelectorAll("[data-interest]").forEach(a=>a.addEventListener("click",()=>choose(a.dataset.interest)));interest.addEventListener("change",()=>{leadType.value=interest.value.includes("தொழில்")?"business":interest.value.includes("இரண்டும்")?"both":"product";document.querySelectorAll(".form-tab").forEach(b=>b.classList.toggle("active",b.dataset.tabInterest===interest.value))});
+const form=$("leadForm"),frame=$("hidden_iframe");let waiting=false,timeout;
+frame.addEventListener("load",()=>{if(!waiting)return;waiting=false;clearTimeout(timeout);form.hidden=true;$("successPanel").hidden=false});
+form.addEventListener("submit",event=>{if(!form.reportValidity()){event.preventDefault();return}let name=$("name").value.trim(),digits=$("whatsapp").value.replace(/[^0-9]/g,"");$("confirmWhatsApp").href="https://wa.me/"+(digits.startsWith("91")?digits:"91"+digits)+"?text="+encodeURIComponent("வணக்கம், நான் "+name+". Mi Lifestyle Hub தளத்தில் விசாரணை பதிவு செய்துள்ளேன். "+interest.value+" குறித்து தொடர்பு கொள்ளுங்கள்.");waiting=true;let submit=$("submitBtn");submit.disabled=true;submit.textContent="அனுப்பப்படுகிறது...";timeout=setTimeout(()=>{waiting=false;submit.disabled=false;submit.innerHTML="மீண்டும் முயற்சிக்கவும் <span>→</span>";alert("பதில் உறுதிப்படுத்தப்படவில்லை. Google Sheet-இல் பதிவைச் சரிபார்க்கவும் அல்லது WhatsApp மூலம் தொடர்பு கொள்ளவும்.")},15000)});
+$("newEnquiry").addEventListener("click",()=>{ $("successPanel").hidden=true;form.hidden=false;form.reset();$("submitBtn").disabled=false;$("submitBtn").innerHTML='விவரங்களை அனுப்புங்கள் <span>→</span>';choose("தயாரிப்புகள் வாங்குவதற்கு")});
+if(params.get("interest")==="business")choose("பகுதி நேரத் தொழில் & குழு இணைப்பு");
+})();
