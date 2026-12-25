@@ -1,0 +1,64 @@
+// BACKUP — original Code.gs supplied by the project owner
+// Date: 2026-12-25
+// Preserve this file before replacing the live Apps Script source.
+
+function doGet(e) {
+  return handleRequest(e);
+}
+
+function doPost(e) {
+  return handleRequest(e);
+}
+
+function handleRequest(e) {
+  var ss = SpreadsheetApp.openById("1gil6EJxtF1CEQ0BstQa6zEPb0iYSjAf3i2S353086sY");
+  var sheet = ss.getSheetByName("தாள்1") || ss.getSheets()[0];
+
+  var name = e.parameter.name || "";
+  var whatsapp = e.parameter.whatsapp || "";
+  var city = e.parameter.city || "";
+  var interest = e.parameter.interest || "";
+  var occupation = e.parameter.occupation || "";
+  var userEmail = e.parameter.email || "";
+
+  if (name !== "") {
+    sheet.appendRow([
+      new Date(),
+      name,
+      whatsapp,
+      city,
+      interest,
+      occupation,
+      userEmail
+    ]);
+
+    var adminEmail = "Sathiyarajkkt@gmail.com";
+    var adminSubject = "புதிய Mi Lifestyle விசாரணை: " + name;
+    var adminBody = "புதிய நபர் விவரங்களைப் பதிவு செய்துள்ளார்:\n\n" +
+                    "பெயர்: " + name + "\n" +
+                    "புலன எண்: " + whatsapp + "\n" +
+                    "மின்னஞ்சல்: " + userEmail + "\n" +
+                    "ஊர்: " + city + "\n" +
+                    "ஆர்வப் பிரிவு: " + interest + "\n" +
+                    "தற்போதைய பணி: " + occupation;
+    MailApp.sendEmail(adminEmail, adminSubject, adminBody);
+
+    if (userEmail !== "" && userEmail.includes("@")) {
+      var userSubject = "நல்வரவு " + name + "! - ஆரோக்கிய வாழ்வு & பகுதி நேர வருமான வாய்ப்பு (Mi Lifestyle)";
+      var userBody = "வணக்கம் " + name + ",\n\n" +
+                     "Elements Wellness & On & On ஆரோக்கியத் தயாரிப்புகள் மற்றும் பகுதி நேர வருமான வாய்ப்பு குறித்து நீங்கள் பதிவு செய்தமைக்கு மிக்க நன்றி!\n\n" +
+                     "1. அதிகாரப்பூர்வ தயாரிப்பு விலைப் பட்டியலைப் பார்க்க:\n" +
+                     "https://share.google/NED2u3p8d3LeXwgxD\n\n" +
+                     "2. நேரடியாகக் கலந்துரையாட சந்திப்பு நேரத்தை (Appointment) முன்பதிவு செய்ய:\n" +
+                     "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mi+Lifestyle+%E0%AE%86%E0%AE%B2%E0%AF%8B%E0%AE%9A%E0%AE%A9%E0%AF%88&add=Sathiyarajkkt@gmail.com\n\n" +
+                     "3. உடனடித் தொடர்புக்குப் புலனம் (WhatsApp):\n" +
+                     "https://wa.me/916369413436\n\n" +
+                     "அன்புடன்,\n" +
+                     "முனைவர் த. சத்தியராஜ்\n" +
+                     "கோயம்புத்தூர்";
+      MailApp.sendEmail(userEmail, userSubject, userBody);
+    }
+  }
+
+  return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+}
